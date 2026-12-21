@@ -1,0 +1,63 @@
+server:
+  port: ${PORT:8000}
+  shutdown: graceful
+
+spring:
+  application:
+    name: tomato-live
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/tomato;MODE=PostgreSQL;AUTO_SERVER=FALSE;LOCK_TIMEOUT=15000}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      connection-timeout: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+
+springdoc:
+  api-docs:
+    path: /openapi.json
+  swagger-ui:
+    path: /docs
+    operations-sorter: method
+    tags-sorter: alpha
+    try-it-out-enabled: true
+
+tomato:
+  jwt-secret: ${JWT_SECRET:tomato-live-default-dev-jwt-secret-key-please-change-in-production-32bytes}
+  jwt-expire-minutes: ${JWT_EXPIRE_MINUTES:1440}
+  payment-webhook-secret: ${PAYMENT_WEBHOOK_SECRET:whsec_aiopen_r2_test}
+  webhook-tolerance-seconds: ${WEBHOOK_TOLERANCE_SECONDS:300}
+  enable-eval-hooks: ${ENABLE_EVAL_HOOKS:true}
+  dispatch-workers: ${DISPATCH_WORKERS:4}
+  offer-timeout-seconds: ${OFFER_TIMEOUT_SECONDS:30}
+  offer-sweep-interval-ms: ${OFFER_SWEEP_INTERVAL_MS:1000}
+  rider-offline-seconds: ${RIDER_OFFLINE_SECONDS:60}
+  rider-sweep-interval-ms: ${RIDER_SWEEP_INTERVAL_MS:5000}
+  location-flush-interval-ms: ${LOCATION_FLUSH_INTERVAL_MS:1000}
+  dispatch-initial-radius-km: ${DISPATCH_INITIAL_RADIUS_KM:5.0}
+  dispatch-max-radius-km: ${DISPATCH_MAX_RADIUS_KM:25.0}
+  batch-pickup-radius-km: ${BATCH_PICKUP_RADIUS_KM:1.0}
+  batch-dropoff-radius-km: ${BATCH_DROPOFF_RADIUS_KM:1.5}
+  rate-limit-enabled: ${RATE_LIMIT_ENABLED:true}
+  rate-limit-requests-per-minute: ${RATE_LIMIT_REQUESTS_PER_MINUTE:1200}
+  rate-limit-location-per-minute: ${RATE_LIMIT_LOCATION_PER_MINUTE:1200}
+  sse-heartbeat-interval-ms: ${SSE_HEARTBEAT_INTERVAL_MS:15000}
+  openai-api-key: ${OPENAI_API_KEY:}
+  gemini-api-key: ${GEMINI_API_KEY:}
+
+logging:
+  level:
+    com.tomato.live: ${LOG_LEVEL:INFO}
+    org.hibernate.SQL: WARN
